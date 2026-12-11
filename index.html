@@ -5,28 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="style.css"/>
     <script src="script.js"></script>
-    <title>Custom Base Counter</title>
+    <title>Base-N Counter</title>
   </head>
+  
   <body>
-    <h1>Custom Base Counter</h1>
-    <p>Select a base and begin counting</p>
-    <form>
-      <div class="option">
-        <label for="base">Base</label>
-        <input type="number" id="num_input"></input>
-      </div>
-      <div class="option">
-        <label for="value">Value</label>
-        <input type="number" id="num_input"></input>
-      </div>
-    </form>
+    <h1>Base-N Counter</h1>
+    <p id="base"></p>
+    <p id="digit-count"></p>
     
-    <p id="demo"></p>
+    <p id="digits"></p>
+    <script>initialize()</script>
 
-    <script>
-    let num = 0;
-    document.getElementById("demo").innerHTML = num;
-    </script>
+    <button onclick="step(1)"> + </button>
+    <button onclick="step(-1)"> - </button>
+    <br>
+    <button onclick="base_step(1)"> + base </button>
+    <button onclick="base_step(-1)"> - base </button>
+    <br>
+    <button onclick="digit_step(1)"> + digit </button>
+    <button onclick="digit_step(-1)"> - digit </button>
+    <br>
+    <button onclick="reset()"> reset </button>
 
   </body>
 </html>
