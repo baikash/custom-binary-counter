@@ -1,1 +1,32 @@
-h1 {}
+body {
+  background: gray;
+  font-family: courier new;
+  text-align: center;
+}
+
+h1 {
+  text-align: center;
+}
+p {
+  text-align: center;
+}
+button {
+  font-family: courier new;
+  transition-duration: 0.1s;
+}
+button:hover {
+  background: yellow;
+}
+button:active {
+  background: green;
+}
+
+/* classes */
+
+.odometer {
+  align-self: center;
+  font-size: 25px;
+  background: #FFFFFF;
+  border: 10px solid black;
+}
+
