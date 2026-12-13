@@ -1,32 +1,71 @@
-body {
-  background: gray;
-  font-family: courier new;
+html, body {
+  background: #4392f1;
+  font-family: 'Courier New', Courier, monospace;
   text-align: center;
+  margin: auto;
 }
 
 h1 {
+  font-family: monospace;
   text-align: center;
 }
 p {
+  font-family: monospace;
   text-align: center;
 }
 button {
-  font-family: courier new;
+  background: #a8dadc;
+  font-family: 'Courier';
+  font-weight: bold;
   transition-duration: 0.1s;
 }
 button:hover {
-  background: yellow;
+  background: #f1faee;
 }
 button:active {
-  background: green;
+  background: #e63946;
+}
+div {
+  padding: 0;
+  min-width: max-content;
 }
 
 /* classes */
 
 .odometer {
+  padding: 5px 10px;
+  margin-inline: auto;
+  max-width: fit-content;
+  max-height: 40px;
   align-self: center;
-  font-size: 25px;
-  background: #FFFFFF;
-  border: 10px solid black;
+  font-size: 35px;
+  background: #457b9d;
+  border: 4px solid #1d3557;
+}
+.counter {
+  padding: 10px;
+}
+.reset {
+  background-color: #b03946;
+  width: 100px;
+}
+.main {
+
+}
+.interface {
+
 }
 
+/* ids */
+#start {
+  background-color: #a8dcaa;
+}
+#start:hover {
+  background-color: color-mix(in srgb, #a8dcaa 50%, white 50%);
+}
+#stop {
+  background-color: #dcb8a8;
+}
+#stop:hover {
+  background-color: color-mix(in srgb, #dcb8a8 50%, white 50%);
+}

@@ -1,11 +1,12 @@
+const SYMBOLS = "0123456789"+
+      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"+
+      "+-=_!@#$%^&*()[]{}\\|;:\'\",.<>/?`~"; // all symbols total to 94, allowing for a maximum base of base-94
 let base = 2;
 let digit_count = 10;
 
 let digits = []; // array of digits, one for each place
 let value = 0; // numerical value of the counter in base 10
-const SYMBOLS = "0123456789"+
-      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"+
-      "+-=_!@#$%^&*()[]{}\\|;:\'\",.<>/?`~"; // all symbols total to 94, allowing for a maximum base of base-94
+let step_amount = 1; // the amount each step increments / decrements
 
 let countInterval = null;
 let count_speed = 100;
@@ -31,6 +32,7 @@ function update() {
   document.getElementById("base").textContent = "Base-"+base;
   document.getElementById("digit-count").textContent = "Digits: "+digit_count;
   document.getElementById("value").textContent = "Value: "+value;
+  document.getElementById("step").textContent = "Step: "+step_amount;
 }
 
 // returns the value of the current digit, which also is the index that's used for the symbols array 
@@ -41,7 +43,14 @@ function getIndex(p) {
 
 // increments / decrements counter value
 function step(x) {
-  value += x;
+  value += x*step_amount;
+  update();
+}
+
+// step(x) for step_amount variable
+function step_step(x) {
+  step_amount += x;
+  if (step_amount < 1) step_amount = 1;
   update();
 }
 

@@ -9,28 +9,34 @@
   </head>
   
   <body>
+    <div class="main">
     <h1>Base-N Counter</h1>
     <p id="base"></p>
-    <p id="digit-count"></p>
-    <p id="value"></p>
-    <p id="speed"></p>
-    
-    <p class="odometer" id="digits"></p>
-    <script>initialize()</script>
-
-    <button class="step" onclick="step(1)"> + </button>
-    <button class="step" onclick="step(-1)"> - </button>
-    <br>
     <button class="step" onclick="base_step(1)"> + base </button>
     <button class="step" onclick="base_step(-1)"> - base </button>
     <br>
+
+    <p id="digit-count"></p>
     <button class="step" onclick="digit_step(1)"> + digit </button>
     <button class="step" onclick="digit_step(-1)"> - digit </button>
     <br>
-    <button class="counter" onclick="count(true)"> Start </button>
-    <button class="counter" onclick="count(false)"> Stop </button>
+    
+    <p id="value"></p>
+    <button class="step" onclick="step(1)"> + </button>
+    <button class="step" onclick="step(-1)"> - </button>
+    <br>
+
+    <p id="step"></p>
+    <button class="step" onclick="step_step(1)"> + step </button>
+    <button class="step" onclick="step_step(-1)"> - step</button>
+    <br>
+    <p class="odometer" id="digits"></p>
+    <script>initialize()</script>
+
+    <button class="counter" id="start" onclick="count(true)"> Start </button>
+    <button class="counter" id="stop" onclick="count(false)"> Stop </button>
     <br>
     <button class="reset" onclick="reset()"> reset </button>
-    
+    </div>
   </body>
 </html>
