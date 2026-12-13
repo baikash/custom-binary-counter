@@ -7,6 +7,10 @@ const SYMBOLS = "0123456789"+
       "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"+
       "+-=_!@#$%^&*()[]{}\\|;:\'\",.<>/?`~"; // all symbols total to 94, allowing for a maximum base of base-94
 
+let countInterval = null;
+let count_speed = 100;
+
+
 // makes sure everything starts at zero so the basic format is there
 function initialize() {
   digits = [];
@@ -26,6 +30,7 @@ function update() {
   document.getElementById("digits").textContent = digits.join(' ');
   document.getElementById("base").textContent = "Base-"+base;
   document.getElementById("digit-count").textContent = "Digits: "+digit_count;
+  document.getElementById("value").textContent = "Value: "+value;
 }
 
 // returns the value of the current digit, which also is the index that's used for the symbols array 
@@ -56,12 +61,23 @@ function digit_step(x) {
   initialize();
 }
 
+// count over time
+function count (toggle=true) {
+  if (toggle) {
+    if (countInterval != null) clearInterval(countInterval);
+    countInterval = setInterval(function () {step(1)}, count_speed);
+  }
+  else clearInterval(countInterval);
+}
+
+
 
 // reset function
 function reset() {
     base = 2;
     digit_count = 10;
     value = 0;
+    count(false);
     initialize();
 }
 

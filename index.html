@@ -12,20 +12,25 @@
     <h1>Base-N Counter</h1>
     <p id="base"></p>
     <p id="digit-count"></p>
+    <p id="value"></p>
+    <p id="speed"></p>
     
-    <p id="digits"></p>
+    <p class="odometer" id="digits"></p>
     <script>initialize()</script>
 
-    <button onclick="step(1)"> + </button>
-    <button onclick="step(-1)"> - </button>
+    <button class="step" onclick="step(1)"> + </button>
+    <button class="step" onclick="step(-1)"> - </button>
     <br>
-    <button onclick="base_step(1)"> + base </button>
-    <button onclick="base_step(-1)"> - base </button>
+    <button class="step" onclick="base_step(1)"> + base </button>
+    <button class="step" onclick="base_step(-1)"> - base </button>
     <br>
-    <button onclick="digit_step(1)"> + digit </button>
-    <button onclick="digit_step(-1)"> - digit </button>
+    <button class="step" onclick="digit_step(1)"> + digit </button>
+    <button class="step" onclick="digit_step(-1)"> - digit </button>
     <br>
-    <button onclick="reset()"> reset </button>
-
+    <button class="counter" onclick="count(true)"> Start </button>
+    <button class="counter" onclick="count(false)"> Stop </button>
+    <br>
+    <button class="reset" onclick="reset()"> reset </button>
+    
   </body>
 </html>
